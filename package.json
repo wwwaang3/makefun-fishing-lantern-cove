@@ -1,0 +1,12 @@
+{
+  "name": "makefun-fishing-lantern-cove",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lantern Cove — Painterly coastal HTML5 fishing game for make.fun best-fishing-game-20261213-1200",
+  "license": "MIT",
+  "scripts": {
+    "serve": "node serve.ts",
+    "dossier": "node main.ts"
+  }
+}

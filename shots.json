@@ -1,0 +1,22 @@
+[
+  {
+    "name": "01-cover-fight.jpg",
+    "query": "?seed=2026&scene=cover_fight",
+    "caption": "Golden Hour at Golden Kelp Drop: cedar skiff with arched rod and taut crimson-gold line fighting a Cobalt Sword-Marlin."
+  },
+  {
+    "name": "02-dawn-bite.jpg",
+    "query": "?seed=2026&scene=dawn_bite",
+    "caption": "Dawn at Misty Pine Shallows (Day 2, Split-Cane Surf Rod): concentric surface ripples and a Brook Speckled Trout striking the lure."
+  },
+  {
+    "name": "03-trophy-catch.jpg",
+    "query": "?seed=2026&scene=trophy_catch",
+    "caption": "Moonlit Night at Abyssal Moon Trench: Catch Scale Plaquette displaying a 14.6 lb Amethyst Lantern Angler record."
+  },
+  {
+    "name": "04-harbor-ledger.jpg",
+    "query": "?seed=2026&scene=harbor_ledger",
+    "caption": "Illuminated Dual-Page Day Catch Logbook with species thumbnails and day worth alongside the Harbor Outfitter Gear Shop."
+  }
+]

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern Cove — Coastal Fishing</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="appShell">
+    <canvas id="sceneCanvas" width="1280" height="720" aria-label="Lantern Cove coastal fishing scene"></canvas>
+
+    <!-- Ultra-slim header ribbon positioned strictly inside the upper sky -->
+    <header id="skyHudBar" class="sky-hud-bar" role="region" aria-label="Fishing status and controls">
+      <div class="hud-left">
+        <span class="brand-mark">LANTERN COVE</span>
+        <div id="spotPills" class="spot-pills" role="group" aria-label="Fishing spots"></div>
+        <button id="timeBtn" class="hud-pill hud-time-pill" type="button" title="Advance time of day [T]"></button>
+      </div>
+      <div class="hud-center">
+        <span id="dayBadge" class="stat-chip">DAY 1</span>
+        <span id="catchBadge" class="stat-chip">0 CATCHES</span>
+        <span id="goldBadge" class="stat-chip gold-chip">0g</span>
+        <span id="gearSummary" class="gear-chip">Willow · Mono · Hopper</span>
+      </div>
+      <div class="hud-right">
+        <button id="logbookBtn" class="hud-pill" type="button">Logbook [L]</button>
+        <button id="shopBtn" class="hud-pill accent-pill" type="button">Shop [S]</button>
+        <button id="audioBtn" class="hud-pill" type="button">Sound: On</button>
+      </div>
+    </header>
+
+    <!-- Subtle sky-zone guidance & status toast (stays completely above the horizon) -->
+    <div id="skyStatusStrip" class="sky-status-strip">
+      <span id="skyHintText">Hold [Space] or Click water to Cast · [A/D] Lean Rod · [1–4] Spot · [T] Time</span>
+    </div>
+
+    <!-- Compact Fight Tension & Stamina gauge neatly positioned in the upper-left sky -->
+    <section id="fightPanel" class="fight-panel hidden" aria-live="polite">
+      <div class="fight-header">
+        <span id="fightSpeciesName" class="fight-species">Cobalt Sword-Marlin</span>
+        <span id="fightDistReadout" class="fight-dist">18.4 m</span>
+      </div>
+      <div id="fightStateBanner" class="fight-cue cue-surge">SURGING — EASE OFF! [A/D LEAN]</div>
+      <div class="gauge-row">
+        <label class="gauge-label">TENSION</label>
+        <div class="gauge-track">
+          <div id="tensionFill" class="gauge-fill tension-fill"></div>
+          <div class="tension-danger-mark"></div>
+        </div>
+        <span id="tensionPct" class="gauge-val">35%</span>
+      </div>
+      <div class="gauge-row">
+        <label class="gauge-label">STAMINA</label>
+        <div class="gauge-track">
+          <div id="staminaFill" class="gauge-fill stamina-fill"></div>
+        </div>
+        <span id="staminaPct" class="gauge-val">100%</span>
+      </div>
+    </section>
+
+    <!-- Cream-parchment Catch Scale Plaquette modal -->
+    <section id="catchModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="catchTitle">
+      <div class="scale-plaquette">
+        <div class="plaquette-top">
+          <span class="plaquette-kicker">CATCH SCALE PLAQUETTE</span>
+          <div class="plaquette-tags">
+            <span id="catchRarityBadge" class="rarity-badge">RARE</span>
+            <span id="catchRecordBadge" class="record-badge hidden">NEW RECORD</span>
+          </div>
+        </div>
+        <h2 id="catchTitle" class="plaquette-title">Amethyst Lantern Angler</h2>
+        <p id="catchLatin" class="plaquette-latin">Lophius lucens</p>
+        <div class="plaquette-stage">
+          <div class="brass-scale-dial">
+            <div class="dial-ring">
+              <div class="dial-ticks"></div>
+              <div id="dialNeedle" class="dial-needle"></div>
+              <span id="catchWeightBig" class="dial-weight">14.6</span>
+              <span class="dial-unit">lb</span>
+            </div>
+            <div id="catchLengthTag" class="dial-sub">31.2 in</div>
+            <div id="catchValueTag" class="dial-gold">+290g</div>
+          </div>
+          <canvas id="catchFishCanvas" width="370" height="175"></canvas>
+        </div>
+        <p id="catchMetaLine" class="plaquette-meta"></p>
+        <p id="catchDescLine" class="plaquette-desc"></p>
+        <div class="plaquette-actions">
+          <button id="keepCatchBtn" class="parchment-btn primary-btn" type="button">Keep in Creel (+290g)</button>
+          <button id="releaseCatchBtn" class="parchment-btn secondary-btn" type="button">Release (+55g)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual-Page Illuminated Catch Logbook & Harbor Outfitter Shop -->
+    <section id="folioModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Catch Logbook and Harbor Shop">
+      <div class="folio-book">
+        <div class="folio-page folio-left">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Harbor Catch Ledger</h2>
+              <p class="page-subtitle">Illuminated log of catches, weights &amp; day worth</p>
+            </div>
+            <div class="filter-tabs">
+              <button id="filterTodayBtn" class="mini-tab active" type="button">Today</button>
+              <button id="filterAllBtn" class="mini-tab" type="button">All Days</button>
+            </div>
+          </div>
+
+          <div id="dayWorthBanner" class="worth-banner">
+            <div class="worth-stat">
+              <span id="dayWorthLabel" class="worth-label">DAY WORTH</span>
+              <strong id="dayWorthText" class="worth-value">0 catches · 0.0 lb · +0g</strong>
+            </div>
+            <div class="worth-stat">
+              <span class="worth-label">EXPEDITION TOTAL</span>
+              <strong id="totalWorthText" class="worth-value">0 catches · +0g</strong>
+            </div>
+            <div class="worth-stat right">
+              <span class="worth-label">SPECIES ATLAS</span>
+              <strong id="atlasCountText" class="worth-value">0 / 12</strong>
+            </div>
+          </div>
+
+          <div id="catchLogList" class="catch-log-list"></div>
+
+          <div class="atlas-strip-wrap">
+            <div class="atlas-strip-label">Discovered Species Collection</div>
+            <div id="speciesAtlasStrip" class="species-atlas-strip"></div>
+          </div>
+        </div>
+
+        <div class="folio-spine"></div>
+
+        <div class="folio-page folio-right">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Harbor Outfitter</h2>
+              <p class="page-subtitle">Gear visibly changes cast reach, sink depth &amp; line strength</p>
+            </div>
+            <div class="purse-pill">PURSE: <strong id="shopPurseText">0g</strong></div>
+          </div>
+
+          <div id="shopSections" class="shop-sections"></div>
+
+          <div class="folio-footer">
+            <button id="nextDayBtn" class="parchment-btn secondary-btn" type="button">Rest Until Dawn (Next Day)</button>
+            <button id="closeFolioBtn" class="parchment-btn primary-btn" type="button">Return to Cove [Esc]</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
